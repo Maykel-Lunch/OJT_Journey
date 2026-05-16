@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <title>Lonceras Michael - OJT Weekly Blogs</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/x-icon" href="assets/favicon.png">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: #0a1f1a;
+      font-family: 'Press Start 2P', monospace;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 2rem 1rem;
+      min-height: 100vh;
+      margin: 0;
+    }
+
+    .pixel-blog {
+      max-width: 1000px;
+      width: 100%;
+      max-height: 90vh;
+      background-color: #c4d96c;
+      border: 6px solid #1e3b2f;
+      box-shadow: 10px 10px 0px #1e3b2f, inset -4px -4px 0px #7a9f4b;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .retro-header {
+      background: #1e3b2f;
+      border-bottom: 5px solid #3f5c3a;
+      padding: 1.2rem 1rem;
+      text-align: center;
+      color: #dced9c;
+      letter-spacing: 1px;
+      flex-shrink: 0;
+    }
+
+    .retro-header h1 {
+      font-size: clamp(0.8rem, 3vw, 1.3rem);
+      line-height: 1.5;
+      text-transform: uppercase;
+      color: #f0f7da;
+      font-weight: normal;
+      margin: 0;
+    }
+
+    .retro-header .subtitle {
+      font-size: 0.5rem;
+      margin-top: 0.5rem;
+      color: #c4d96c;
+      background: #0f2a1c;
+      display: inline-block;
+      padding: 0.3rem 0.8rem;
+      border: 2px solid #3f5c3a;
+    }
+
+    .scroll-container {
+      flex: 1;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .scroll-container::-webkit-scrollbar {
+      width: 14px;
+    }
+    .scroll-container::-webkit-scrollbar-track {
+      background: #a5c663;
+      border-left: 3px solid #1e3b2f;
+    }
+    .scroll-container::-webkit-scrollbar-thumb {
+      background: #1e3b2f;
+      border: 3px solid #c4d96c;
+    }
+
+    .timeline {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .week-entry {
+      display: flex;
+      flex-direction: row;
+      border-bottom: 3px solid #1e3b2f;
+      position: relative;
+    }
+
+    .week-entry:last-child {
+      border-bottom: none;
+    }
+
+    .week-label {
+      width: 180px;
+      min-width: 160px;
+      background: #1e3b2f;
+      color: #dced9c;
+      font-size: 0.65rem;
+      padding: 1.5rem 0.8rem;
+      border-right: 4px solid #3f5c3a;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      text-align: center;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      position: sticky;
+      top: 0;
+      align-self: flex-start;
+      z-index: 5;
+      background-image: linear-gradient(45deg, #2e4d35 2px, #1e3b2f 2px);
+      background-size: 8px 8px;
+      line-height: 1.6;
+      gap: 0.5rem;
+    }
+
+    .week-label .week-num {
+      background: #0f2a1c;
+      padding: 0.4rem 0.6rem;
+      border: 2px solid #4b6b42;
+      font-size: 0.7rem;
+    }
+
+    .week-label .week-date {
+      font-size: 0.45rem;
+      color: #c4d96c;
+    }
+
+    .week-body {
+      flex: 1;
+      padding: 1.2rem 1.2rem 1.8rem;
+      background: #b1cf6b;
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+    }
+
+    .week-desc {
+      background: #e1ef9f;
+      border: 4px solid #1e3b2f;
+      padding: 0.9rem;
+      font-size: 0.55rem;
+      line-height: 1.7;
+      color: #1a2f20;
+      box-shadow: inset 2px 2px 0 #b1cf6b, 4px 4px 0 #1e3b2f;
+      word-break: break-word;
+    }
+
+    .week-desc strong {
+      font-size: 0.6rem;
+      display: block;
+      margin-bottom: 0.4rem;
+      color: #0f2a1c;
+      border-bottom: 2px solid #1e3b2f;
+      padding-bottom: 0.3rem;
+    }
+
+    .desc-highlight {
+      display: block;
+      background: #1e3b2f;
+      color: #e1ef9f;
+      padding: 0.3rem 0.6rem;
+      margin: 0.6rem 0 0.2rem;
+      font-size: 0.5rem;
+      border: 2px solid #4b6b42;
+    }
+
+    .extra-detail {
+      background: #f3f9d2;
+      border: 2px dashed #1e3b2f;
+      padding: 0.5rem;
+      margin-top: 0.4rem;
+      font-size: 0.48rem;
+      color: #0f2a1c;
+      line-height: 1.6;
+    }
+
+    .extra-detail ul {
+      list-style: none;
+      padding: 0;
+      margin: 0.3rem 0;
+    }
+
+    .extra-detail ul li {
+      padding: 0.15rem 0;
+      padding-left: 1rem;
+      position: relative;
+    }
+
+    .extra-detail ul li::before {
+      content: "▸";
+      position: absolute;
+      left: 0;
+      color: #1e3b2f;
+    }
+
+    .pixel-image {
+      width: 100%;
+      max-width: 400px;
+      margin: 0.3rem 0;
+      border: 4px solid #1e3b2f;
+      box-shadow: 4px 4px 0 #0f2a1c;
+      background: #a5c663;
+      text-align: center;
+      font-size: 0.45rem;
+      color: #1e3b2f;
+      overflow: hidden;
+    }
+
+    .pixel-image img {
+      width: 100%;
+      height: auto;
+      display: block;
+      image-rendering: pixelated;
+    }
+
+    .image-caption {
+      font-size: 0.4rem;
+      margin-top: 0.2rem;
+      background: #1e3b2f;
+      color: #c4d96c;
+      padding: 0.2rem 0.4rem;
+      display: inline-block;
+    }
+
+    .image-placeholder {
+      padding: 2rem 1rem;
+      background: #8bac5c;
+      border: 3px dashed #1e3b2f;
+      margin: 0.5rem;
+      color: #1e3b2f;
+      font-size: 0.45rem;
+      text-align: center;
+    }
+
+    .image-placeholder .icon {
+      font-size: 1.5rem;
+      display: block;
+      margin-bottom: 0.5rem;
+    }
+
+    .image-row {
+      display: flex;
+      gap: 0.8rem;
+      flex-wrap: wrap;
+    }
+
+    .image-row .pixel-image {
+      flex: 1;
+      min-width: 180px;
+    }
+
+    .pixel-footer {
+      border-top: 4px dashed #1e3b2f;
+      padding: 0.8rem 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.5rem;
+      color: #1e3b2f;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      background: #b1cf6b;
+    }
+
+    .footer-text {
+      background: #1e3b2f;
+      color: #c4d96c;
+      padding: 0.3rem 0.6rem;
+      border: 2px solid #3f5c3a;
+    }
+
+    @media (max-width: 700px) {
+      .week-entry {
+        flex-direction: column;
+      }
+      .week-label {
+        width: 100%;
+        position: sticky;
+        top: 0;
+        flex-direction: row;
+        justify-content: center;
+        gap: 1rem;
+        padding: 0.7rem;
+        border-right: none;
+        border-bottom: 3px solid #3f5c3a;
+        z-index: 10;
+      }
+      .week-body {
+        padding: 0.8rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="pixel-blog">
+    
+    <header class="retro-header">
+      <h1>MICHAEL N. LONCERAS</h1>
+      <div class="subtitle">OJT WEEKLY REPORTS · FEB–MAY 2026</div>
+    </header>
+
+    <div class="scroll-container">
+      
+      <div class="timeline">
+        
+        <!-- WEEK 1: Initial Meeting & Requirements -->
+        <div class="week-entry">
+          <div class="week-label">
+            <span class="week-num">WEEK 1</span>
+            <span class="week-date">FEB 02–06</span>
+          </div>
+          <div class="week-body">
+            <div class="week-desc">
+              <strong>Initial Meeting & Project Kickoff</strong>
+              My first week started with an orientation meeting where I met my mentor and the team. We discussed the BUCS Advising System project what it needs to do, who will use it, and how it should work.
+              <span class="desc-highlight">🔹 PROJECT KICKOFF · REQUIREMENTS GATHERING</span>
+              <div class="extra-detail">
+                I spent time understanding how the current enrollment process works at Bicol University College of Science. The system needs to handle regular students (those who pass all their courses) automatically, while students who fail subjects need special handling. We mapped out what happens when a student fails, do they retake the course? What about courses that require that failed subject as a prerequisite?
+              </div>
+              <div class="extra-detail">
+                We also identified the three main users of the system: <strong>Students</strong> (who need to see their curriculum and get advising slips), <strong>Advisers</strong> (who review and approve student course loads), and <strong>Administrators</strong> (who manage the whole system). I learned about special cases too, like transferees who need their previous credits evaluated.
+              </div>
+            </div>
+            <div class="pixel-image">
+              <img src="assets/Initial_Meeting.jpeg" alt="Initial Meeting" onerror="this.parentElement.innerHTML='<div class=\'image-placeholder\'><span class=\'icon\'>📸</span>📁 assets/Initial_Meeting.jpeg<br><small>Image not found</small></div>';">
+              <div class="image-caption">FIG 1 · INITIAL MEETING</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- WEEK 2: Enrollment Logic Process -->
+        <div class="week-entry">
+          <div class="week-label">
+            <span class="week-num">WEEK 2</span>
+            <span class="week-date">FEB 10–13</span>
+          </div>
+          <div class="week-body">
+            <div class="week-desc">
+              <strong>Mapping Out the Enrollment Flow</strong>
+              This week I worked on creating visual diagrams to show how the enrollment system should work. I drew flowcharts and data flow diagrams to map out every step of the process.
+              <span class="desc-highlight">🔹 FLOWCHARTS · DATA FLOW DIAGRAMS</span>
+              <div class="extra-detail">
+                I created a flowchart that shows what happens from the moment a student logs in: the system checks their grades, determines if they're regular or irregular, and then either generates their schedule automatically or flags them for adviser review. I also mapped out how data moves between the Admin, Student, and Adviser, the who inputs what and what the system gives back to each person.
+              </div>
+            </div>
+            <div class="pixel-image">
+              <img src="assets/Enrollment_Logic_Process.png" alt="Enrollment Logic Process" onerror="this.parentElement.innerHTML='<div class=\'image-placeholder\'><span class=\'icon\'>📊</span>📁 assets/Enrollment_Logic_Process.png<br><small>Image not found</small></div>';">
+              <div class="image-caption">FIG 2 · ENROLLMENT LOGIC PROCESS</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- WEEK 3: Database Design -->
+        <div class="week-entry">
+          <div class="week-label">
+            <span class="week-num">WEEK 3</span>
+            <span class="week-date">FEB 16–19</span>
+          </div>
+          <div class="week-body">
+            <div class="week-desc">
+              <strong>Designing the Database Structure</strong>
+              I designed the database that will store all the information the advising system needs including student records, course listings, curriculum structures, and grade histories.
+              <span class="desc-highlight">🔹 DATABASE DESIGN · TABLE STRUCTURES</span>
+              <div class="extra-detail">
+                I created an Entity Relationship Diagram showing how all the tables connect. The main tables include users (for login accounts), students (with their program and year level), advisers (with their assigned blocks), courses (with prerequisites), and enrollment records. A key part was designing how prerequisites work and how the system needs to check if a student passed Course A before letting them enroll in Course B.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- WEEK 4: Figma Prototype -->
+        <div class="week-entry">
+          <div class="week-label">
+            <span class="week-num">WEEK 4</span>
+            <span class="week-date">FEB 23–27</span>
+          </div>
+          <div class="week-body">
+            <div class="week-desc">
+              <strong>Designing the User Interface</strong>
+              I created wireframes and a clickable prototype in Figma to show what the system will look like. I designed separate dashboards for students, advisers, and administrators.
+              <span class="desc-highlight">🔹 FIGMA PROTOTYPE · UI/UX DESIGN</span>
+              <div class="extra-detail">
+                I designed screens for the landing page, login, and each user's dashboard. The student dashboard shows their current courses and curriculum progress. The adviser dashboard has tools for reviewing students and approving schedules. The admin dashboard includes panels for managing programs, curricula, and user accounts.
+              </div>
+              <div class="extra-detail">
+                <strong>🔗 Figma Prototype Link:</strong><br>
+                <a href="https://embed.figma.com/design/hAF2tDrxcYiyfRZ2RsgHow/BU-Advising-System?node-id=0-1&embed-host=share" target="_blank" style="color:#1e3b2f;">Open Figma Prototype</a>
+              </div>
+            </div>
+            <div class="pixel-image">
+              <img src="assets/Figma_Link.png" alt="Figma QR Code" onerror="this.parentElement.innerHTML='<div class=\'image-placeholder\'><span class=\'icon\'>🎨</span>📁 assets/Figma_Link.png<br><small>QR Code not found</small></div>';">
+              <div class="image-caption">FIG 3 · FIGMA PROTOTYPE QR</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- WEEK 5: Login System -->
+        <div class="week-entry">
+          <div class="week-label">
+            <span class="week-num">WEEK 5</span>
+            <span class="week-date">MAR 2–6</span>
+          </div>
+          <div class="week-body">
+            <div class="week-desc">
+              <strong>Building the Login & Security System</strong>
+              I set up the authentication system so that students, advisers, and admins each have their own login and can only access the parts of the system meant for them.
+              <span class="desc-highlight">🔹 LOGIN SYSTEM · ROLE-BASED ACCESS</span>
+              <div class="extra-detail">
+                I created a custom login page and set up the security rules. When someone logs in, the system checks their role and sends them to the right dashboard. Students can only see their own courses and curriculum. Advisers can only see students in their assigned blocks. Admins have full access to manage everything. If someone tries to access a page they shouldn't, the system blocks them.
+              </div>
+            </div>
+            <div class="image-row">
+              <div class="pixel-image">
+                <img src="assets/Login (Dark Mode).png" alt="Login Dark Mode" onerror="this.parentElement.innerHTML='<div class=\'image-placeholder\'><span class=\'icon\'>🌙</span>📁 assets/Login (Dark_Mode).png<br><small>Not found</small></div>';">
+                <div class="image-caption">FIG 4 · LOGIN DARK MODE</div>
+              </div>
+              <div class="pixel-image">
+                <img src="assets/Login (Light Mode).png" alt="Login Light Mode" onerror="this.parentElement.innerHTML='<div class=\'image-placeholder\'><span class=\'icon\'>☀️</span>📁 assets/Login (Light_Mode).png<br><small>Not found</small></div>';">
+                <div class="image-caption">FIG 5 · LOGIN LIGHT MODE</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- WEEK 6: CRUD Operations -->
+        <div class="week-entry">
+          <div class="week-label">
+            <span class="week-num">WEEK 6</span>
+            <span class="week-date">MAR 9–12</span>
+          </div>
+          <div class="week-body">
+            <div class="week-desc">
+              <strong>Building the Admin & Adviser Tools</strong>
+              I built the core management features of the system, including the forms and tables that let admins manage users, students, advisers, and programs.
+              <span class="desc-highlight">🔹 ADMIN PANELS · DATA MANAGEMENT</span>
+              <div class="extra-detail">
+                I created the interfaces for adding and editing users, students, and advisers. The admin can assign students to programs, set their year level, and link advisers to specific class blocks. Advisers got a student evaluation panel where they can review a student's pending courses and approve or update their status. Students can view their own curriculum and generate their advising slip.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- WEEK 7: Prerequisite Checking -->
+        <div class="week-entry">
+          <div class="week-label">
+            <span class="week-num">WEEK 7</span>
+            <span class="week-date">MAR 16–20</span>
+          </div>
+          <div class="week-body">
+            <div class="week-desc">
+              <strong>Making Sure Students Can't Skip Prerequisites</strong>
+              I built the logic that checks whether a student has passed all the required courses before they're allowed to enroll in an advanced subject.
+              <span class="desc-highlight">🔹 PREREQUISITE VALIDATION</span>
+              <div class="extra-detail">
+                This was an important feature because the system now automatically checks a student's grade history whenever someone tries to add a course. If the student hasn't passed the prerequisite, the system blocks the enrollment and shows a clear message explaining which courses are still missing. This prevents students from accidentally enrolling in courses they're not ready for.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- WEEK 8: Student Dashboard -->
+        <div class="week-entry">
+          <div class="week-label">
+            <span class="week-num">WEEK 8</span>
+            <span class="week-date">MAR 23–27</span>
+          </div>
+          <div class="week-body">
+            <div class="week-desc">
+              <strong>Creating the Student Experience</strong>
+              I built the student portal where students can see their current courses, track their progress through their entire curriculum, and generate their official advising slip as a PDF.
+              <span class="desc-highlight">🔹 STUDENT DASHBOARD · PDF ADVISING SLIP</span>
+              <div class="extra-detail">
+                The student dashboard shows their current semester courses with color-coded status badges (green for passed, red for failed, yellow for pending). I also built a full curriculum viewer that shows every course they need to take from first year to graduation, with the same status indicators. The "View PDF Slip" button generates a printable advising document they can submit to the registrar.
+              </div>
+            </div>
+            <div class="pixel-image">
+              <img src="assets/Student_Dashboard.png" alt="Student Dashboard" onerror="this.parentElement.innerHTML='<div class=\'image-placeholder\'><span class=\'icon\'>🎓</span>📁 assets/Student_Dashboard.png<br><small>Image not found</small></div>';">
+              <div class="image-caption">FIG 6 · STUDENT DASHBOARD</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- WEEK 9: Admin & Adviser Dashboards -->
+        <div class="week-entry">
+          <div class="week-label">
+            <span class="week-num">WEEK 9</span>
+            <span class="week-date">MAR 30–APR 1</span>
+          </div>
+          <div class="week-body">
+            <div class="week-desc">
+              <strong>Building the Admin & Adviser Dashboards</strong>
+              I created the overview dashboards for administrators and advisers with charts and statistics to help them monitor the advising process.
+              <span class="desc-highlight">🔹 DASHBOARDS · CHARTS · WORKLOAD TRACKING</span>
+              <div class="extra-detail">
+                The admin dashboard shows system-wide stats: how many students are in each program, the breakdown of regular vs irregular students, and which advisers still have pending evaluations. The adviser dashboard is personalized to each adviser: it only shows their assigned students, tracks how many still need advising, highlights which subjects students are failing the most, and breaks down their progress by class section.
+              </div>
+            </div>
+            <div class="image-row">
+              <div class="pixel-image">
+                <img src="assets/Admin_Dashboard.png" alt="Admin Dashboard" onerror="this.parentElement.innerHTML='<div class=\'image-placeholder\'><span class=\'icon\'>⚙️</span>📁 assets/Admin_Dashboard.png<br><small>Not found</small></div>';">
+                <div class="image-caption">FIG 7 · ADMIN DASHBOARD</div>
+              </div>
+              <div class="pixel-image">
+                <img src="assets/Adviser_Dashboard.png" alt="Adviser Dashboard" onerror="this.parentElement.innerHTML='<div class=\'image-placeholder\'><span class=\'icon\'>📋</span>📁 assets/Adviser_Dashboard.png<br><small>Not found</small></div>';">
+                <div class="image-caption">FIG 8 · ADVISER DASHBOARD</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- WEEK 10: Alpha Testing -->
+        <div class="week-entry">
+          <div class="week-label">
+            <span class="week-num">WEEK 10</span>
+            <span class="week-date">APR 6–10</span>
+          </div>
+          <div class="week-body">
+            <div class="week-desc">
+              <strong>First Working Version & Testing</strong>
+              I put together the first complete version of the system and tested everything connected and working together. I tested all the features to make sure they function properly.
+              <span class="desc-highlight">🔹 ALPHA RELEASE · INTERNAL TESTING</span>
+              <div class="extra-detail">
+                This was the first time all the pieces came together: the login system, the admin tools, the prerequisite checker, and the student portal with PDF generation. I ran through every feature to verify it works. I noted some things that still need improvement like the mobile layout needs work, email notifications aren't set up yet, and some pages could load faster. But the core functionality is solid and ready for the next phase.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- WEEK 11: Bug Fixes -->
+        <div class="week-entry">
+          <div class="week-label">
+            <span class="week-num">WEEK 11</span>
+            <span class="week-date">APR 13–17</span>
+          </div>
+          <div class="week-body">
+            <div class="week-desc">
+              <strong>Testing & Fixing Issues</strong>
+              I systematically tested every part of the system and fixed the bugs I found. I also documented all the test results.
+              <span class="desc-highlight">🔹 BUG FIXES · TEST DOCUMENTATION</span>
+              <div class="extra-detail">
+                I tested things like: logging in with correct and incorrect passwords, trying to access pages meant for other roles, creating student accounts, and trying to enroll in courses without prerequisites. I found and fixed several issues like long program names were breaking the PDF layout, the PDF was downloading instead of previewing, dark mode colors were inconsistent, and some student information was missing from the advising slip. Everything is now working correctly.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- WEEK 12: User Manual -->
+        <div class="week-entry">
+          <div class="week-label">
+            <span class="week-num">WEEK 12</span>
+            <span class="week-date">APR 20–24</span>
+          </div>
+          <div class="week-body">
+            <div class="week-desc">
+              <strong>Writing the User Manual</strong>
+              I created detailed guides explaining how to use the system for each type of user such as administrators, advisers, and students.
+              <span class="desc-highlight">🔹 DOCUMENTATION · USER GUIDES</span>
+              <div class="extra-detail">
+                The admin guide covers how to import freshmen using CSV files, manage programs and curricula, assign advisers to blocks, and monitor the system. The adviser guide explains how to evaluate students, handle irregular students who need custom course loads, and use the dashboard charts. The student guide walks through viewing courses, checking curriculum progress, and generating the advising slip. I included screenshots and step-by-step instructions for everything.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- WEEK 13: Final Report -->
+        <div class="week-entry">
+          <div class="week-label">
+            <span class="week-num">WEEK 13</span>
+            <span class="week-date">APR 27–MAY 06</span>
+          </div>
+          <div class="week-body">
+            <div class="week-desc">
+              <strong>Final Report & Project Handover</strong>
+              I compiled everything I built and documented into a final project report. This wraps up my OJT and hands over the complete system.
+              <span class="desc-highlight">🔹 PROJECT COMPLETION · FINAL DELIVERABLES</span>
+              <div class="extra-detail">
+                The final report includes all the work from the past 13 weeks: the database design, the Figma prototype, the working system with all its features, the test results, bug fixes, and the user manual. The BUCS Advising System is now a functional web application that can automate enrollment, check prerequisites, generate advising slips, and help advisers manage their students more efficiently. It's ready for the next phase of testing with real users.
+              </div>
+            </div>
+            <div class="pixel-image">
+              <img src="assets/Final_Report.jpeg" alt="Final Report" onerror="this.parentElement.innerHTML='<div class=\'image-placeholder\'><span class=\'icon\'>📄</span>📁 assets/Final_Report.jpeg<br><small>Image not found</small></div>';">
+              <div class="image-caption">FIG 9 · FINAL REPORT</div>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- end timeline -->
+
+      <div class="pixel-footer">
+        <span class="footer-text">13 WEEKS · OJT PORTFOLIO</span>
+        <span class="footer-text">© 2026</span>
+      </div>
+
+    </div><!-- end scroll-container -->
+
+  </div>
+</body>
+</html>
